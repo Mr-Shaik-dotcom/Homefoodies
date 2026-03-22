@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>HomeFoodie</title>
+
+<style>
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+header{
+background:#1f8b3a;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.container{
+padding:20px;
+}
+
+.food-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.food-card{
+background:white;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+overflow:hidden;
+text-align:center;
+}
+
+.food-card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+button{
+background:#1f8b3a;
+color:white;
+border:none;
+padding:8px 15px;
+border-radius:6px;
+cursor:pointer;
+margin:10px;
+}
+
+.order-box{
+background:white;
+margin-top:30px;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>HomeFoodie</h1>
+<p>Fresh Homemade Breakfast</p>
+</header>
+
+<div class="container">
+
+<h2>Select Breakfast Items</h2>
+
+<div class="food-grid">
+
+<div class="food-card">
+<img src="images/idli.jpg">
+<h3>Idli</h3>
+<p>₹30</p>
+<button onclick="addItem('Idli',30)">Add</button>
+</div>
+
+<div class="food-card">
+<img src="images/dosa.jpg">
+<h3>Dosa</h3>
+<p>₹40</p>
+<button onclick="addItem('Dosa',40)">Add</button>
+</div>
+
+<div class="food-card">
+<img src="images/poori.jpg">
+<h3>Poori</h3>
+<p>₹35</p>
+<button onclick="addItem('Poori',35)">Add</button>
+</div>
+
+<div class="food-card">
+<img src="images/upma.jpg">
+<h3>Upma</h3>
+<p>₹40</p>
+<button onclick="addItem('Upma',40)">Add</button>
+</div>
+
+<div class="food-card">
+<img src="images/pongal.jpg">
+<h3>Pongal</h3>
+<p>₹40</p>
+<button onclick="addItem('Pongal',40)">Add</button>
+</div>
+
+<div class="food-card">
+<img src="images/uggani.jpg">
+<h3>Uggani</h3>
+<p>₹45</p>
+<button onclick="addItem('Uggani',45)">Add</button>
+</div>
+
+</div>
+
+<!-- ORDER SECTION -->
+
+<div class="order-box">
+<h3>Your Order</h3>
+
+<p id="orderList">No items added</p>
+
+<input id="name" placeholder="Your Name">
+<input id="phone" placeholder="Phone Number">
+<input id="address" placeholder="Delivery Address">
+
+<button onclick="sendWhatsApp()">Order on WhatsApp</button>
+</div>
+
+</div>
+
+<script>
+
+let order=[];
+let total=0;
+
+function addItem(item,price){
+order.push(item+" ₹"+price);
+total+=price;
+
+document.getElementById("orderList").innerHTML =
+order.join("<br>")+"<br><b>Total: ₹"+total+"</b>";
+}
+
+function sendWhatsApp(){
+
+if(order.length===0){
+alert("Please add items first");
+return;
+}
+
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let address=document.getElementById("address").value;
+
+let message =
+"HomeFoodie Order:%0A"+
+order.join("%0A")+
+"%0ATotal: ₹"+total+
+"%0AName: "+name+
+"%0APhone: "+phone+
+"%0AAddress: "+address;
+
+window.open("https://wa.me/919121287716?text="+message);
+}
+
+</script>
+
+</body>
+</html>
